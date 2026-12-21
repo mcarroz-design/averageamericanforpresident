@@ -50,6 +50,41 @@
   .contact a { color:#fff; }
   footer { background:var(--navy); color:#c9cfdc; padding:28px 0; font-size:.85rem; text-align:center; }
   .disclaimer { border:1px solid #c9cfdc; display:inline-block; padding:6px 12px; margin-top:10px; }
+  .btn.ghost { background:transparent; border:2px solid var(--cream); margin:10px 6px 0; padding:12px 26px; }
+  .btn.ghost:hover, .btn.ghost:focus { background:var(--cream); color:var(--navy); }
+  .newvoter { background:#eef1f7; border-bottom:1px solid #d7dce8; }
+  .newvoter .lead { font-size:1.15rem; max-width:720px; }
+  .nv { margin-top:22px; }
+  .nv > summary { list-style:none; display:inline-block; }
+  .nv > summary::-webkit-details-marker { display:none; }
+  .nv[open] > summary { background:var(--navy); }
+  .player { background:var(--navy); color:var(--cream); border-radius:8px; margin-top:24px; overflow:hidden; max-width:760px; }
+  .player ol { list-style:none; margin:0; padding:0; }
+  .scene { padding:28px 28px 20px; border-bottom:1px solid #2f4370; }
+  .js .scene { display:none; min-height:320px; border:0; }
+  .js .scene.on { display:block; animation:fade .5s ease; }
+  @keyframes fade { from { opacity:0; transform:translateY(8px); } to { opacity:1; transform:none; } }
+  @media (prefers-reduced-motion: reduce) { .js .scene.on { animation:none; } }
+  .scene .num { font-size:.75rem; letter-spacing:.18em; text-transform:uppercase; color:#c9cfdc; margin:0 0 6px; }
+  .scene h3 { margin:0 0 10px; font-size:1.5rem; color:#fff; }
+  .scene .big { font-size:2.6rem; line-height:1; margin:0 0 12px; }
+  .scene p, .scene li { color:#e6e1d4; }
+  .scene ul { margin:8px 0 0; padding-left:20px; list-style:disc; }
+  .scene a { color:#fff; }
+  .controls { display:none; align-items:center; gap:10px; padding:12px 20px 18px; }
+  .js .controls { display:flex; }
+  .controls button { background:#2f4370; color:#fff; border:0; border-radius:4px; padding:8px 14px; font-size:.9rem; cursor:pointer; }
+  .controls button:hover, .controls button:focus { background:var(--red); }
+  .bar { flex:1; height:6px; background:#2f4370; border-radius:3px; overflow:hidden; }
+  .bar span { display:block; height:100%; width:0; background:var(--red); }
+  .count { font-size:.85rem; color:#c9cfdc; min-width:3.5em; text-align:right; }
+  .expect { display:grid; grid-template-columns:repeat(auto-fit,minmax(220px,1fr)); gap:18px; margin-top:20px; }
+  .expect div { background:#fff; border-left:4px solid var(--navy); padding:16px 18px; }
+  .expect h4 { margin:0 0 6px; color:var(--navy); }
+  .expect p { margin:0; color:var(--muted); font-size:.95rem; }
+  .expect a, .links a { color:var(--navy); font-weight:700; }
+  .links { margin-top:28px; }
+  .nonpartisan { margin-top:12px; font-size:.9rem; color:var(--muted); }
 </style>
 </head>
 <body>
@@ -62,6 +97,7 @@
     <!-- Provisional theme line: confirm before launch -->
     <p class="tagline">The American Dream Should Belong to Every Generation.</p>
     <a class="btn sans" href="#signup">Get Updates</a>
+    <a class="btn ghost sans" href="#first-vote">I've Never Voted</a>
     <p class="soon sans">Website launching soon. Sign up to hear first.</p>
   </div>
 </header>
@@ -83,6 +119,88 @@
         <div class="card"><h3>Invest in America</h3><p>Rebuilding the power grid, domestic industry, jobs and infrastructure here at home.</p></div>
       </div>
       <p class="note">Full positions on every issue are coming when the site launches.</p>
+    </div>
+  </section>
+
+  <section class="newvoter" id="first-vote">
+    <div class="wrap">
+      <h2>Never Voted Before? Start Here.</h2>
+      <p class="lead">Everyone was a first-time voter once. This short walkthrough shows how to get registered, how to cast your ballot and what the experience is actually like. It takes about a minute.</p>
+      <details class="nv">
+        <summary class="btn sans">I've never voted</summary>
+        <div class="player sans" id="nv-player" aria-roledescription="walkthrough">
+          <ol id="nv-scenes">
+            <li class="scene">
+              <p class="num">Step 1 of 6</p>
+              <p class="big" aria-hidden="true">&#10003;</p>
+              <h3>Make sure you can vote</h3>
+              <p>To vote for President you need to be a U.S. citizen, be 18 by Election Day and meet your state's residency rules. Many states let 16 and 17 year olds pre-register so they are ready on their 18th birthday.</p>
+            </li>
+            <li class="scene">
+              <p class="num">Step 2 of 6</p>
+              <p class="big" aria-hidden="true">&#9998;</p>
+              <h3>Register to vote</h3>
+              <p>Go to <a href="https://vote.gov" rel="noopener" target="_blank">vote.gov</a> and pick your state. It takes you to your state's official sign-up, which in most states can be done online in a few minutes. You can also register by mail or in person.</p>
+              <ul>
+                <li>Every state sets its own deadline, so register early.</li>
+                <li>Some states let you register on Election Day. North Dakota has no voter registration at all.</li>
+              </ul>
+            </li>
+            <li class="scene">
+              <p class="num">Step 3 of 6</p>
+              <p class="big" aria-hidden="true">&#9906;</p>
+              <h3>Check it worked and find your polling place</h3>
+              <p>A few weeks after you sign up, look yourself up at <a href="https://www.nass.org/can-I-vote" rel="noopener" target="_blank">Can I Vote</a>, a nonpartisan site run by the nation's secretaries of state. It also shows where your polling place is.</p>
+            </li>
+            <li class="scene">
+              <p class="num">Step 4 of 6</p>
+              <p class="big" aria-hidden="true">&#128197;</p>
+              <h3>Choose how you'll vote</h3>
+              <p>Depending on your state, you may be able to:</p>
+              <ul>
+                <li>Vote early in person before Election Day</li>
+                <li>Vote by mail (absentee)</li>
+                <li>Vote in person on Election Day</li>
+              </ul>
+              <p>Your state's election website lists your options and dates.</p>
+            </li>
+            <li class="scene">
+              <p class="num">Step 5 of 6</p>
+              <p class="big" aria-hidden="true">&#128179;</p>
+              <h3>Know what to bring</h3>
+              <p>ID rules are different in every state. Check yours at <a href="https://www.usa.gov/voter-id" rel="noopener" target="_blank">USA.gov/voter-id</a>.</p>
+              <p>If you registered by mail and this is your first time voting, federal law may ask you to show ID such as a photo ID, utility bill or bank statement with your name and address.</p>
+            </li>
+            <li class="scene">
+              <p class="num">Step 6 of 6</p>
+              <p class="big" aria-hidden="true">&#9733;</p>
+              <h3>Cast your ballot</h3>
+              <p>At the polls, a poll worker checks you in, then you get your ballot and fill it out privately. Turn it in or scan it as directed, and you're done. Most people are in and out quickly.</p>
+              <p>That's it. You voted.</p>
+            </li>
+          </ol>
+          <div class="controls" aria-label="Walkthrough controls">
+            <button type="button" id="nv-prev" aria-label="Previous step">&#9664;</button>
+            <button type="button" id="nv-play" aria-label="Pause">Pause</button>
+            <button type="button" id="nv-next" aria-label="Next step">&#9654;</button>
+            <div class="bar" aria-hidden="true"><span id="nv-bar"></span></div>
+            <span class="count" id="nv-count" aria-live="polite"></span>
+          </div>
+        </div>
+      </details>
+
+      <h3 style="color:var(--navy);margin-top:44px;">What your first time should feel like</h3>
+      <div class="expect">
+        <div><h4>Calm and private</h4><p>You mark your ballot in private. Nobody is allowed to watch you or tell you how to vote.</p></div>
+        <div><h4>Help is there</h4><p>Poll workers are there to help. Ask them how the machine works, or for a new ballot if you make a mistake.</p></div>
+        <div><h4>Your name isn't on the list?</h4><p>Don't leave. Ask for a provisional ballot. Federal law gives you that right, and officials will check your eligibility afterward.</p></div>
+        <div><h4>Long line?</h4><p>Stay in line. In general, if you're in line when the polls close, you can still vote.</p></div>
+        <div><h4>Leave the campaign gear home</h4><p>Many states ban campaign shirts, hats and buttons at polling places, ours included. Check your state's rules.</p></div>
+        <div><h4>Questions?</h4><p>Your local election office is the final word on rules where you live. Find it through <a href="https://www.nass.org/can-I-vote" rel="noopener" target="_blank">Can I Vote</a>.</p></div>
+      </div>
+
+      <p class="links sans">Official, nonpartisan resources: <a href="https://vote.gov" rel="noopener" target="_blank">vote.gov</a> &middot; <a href="https://www.nass.org/can-I-vote" rel="noopener" target="_blank">Can I Vote (NASS)</a> &middot; <a href="https://www.usa.gov/voter-id" rel="noopener" target="_blank">USA.gov voter ID</a> &middot; <a href="https://www.eac.gov/voters" rel="noopener" target="_blank">U.S. Election Assistance Commission</a></p>
+      <p class="nonpartisan">This guide is for every voter, whoever you support. Rules vary by state; always confirm with your state or local election office.</p>
     </div>
   </section>
 
@@ -113,6 +231,8 @@
     <!-- DISCLAIMER: confirm required "Paid for by" wording with a compliance professional before launch. -->
   </div>
 </footer>
+
+<script src="new-voters.js" defer></script>
 
 </body>
 </html>
